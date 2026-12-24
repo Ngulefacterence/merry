@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas ✨</title>
+  <link
+    rel="icon"
+    href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Layered Winter Night Sky -->
+  <div class="sky" aria-hidden="true">
+    <div class="aurora aurora-1"></div>
+    <div class="aurora aurora-2"></div>
+    <div class="moon"></div>
+    <div class="stars" id="stars"></div>
+  </div>
+
+  <!-- Interactive Snow & Sparkle Canvas -->
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Top Controls -->
+  <header class="top-controls" aria-label="Scene controls">
+    <button id="btn-music" class="control-pill" type="button" aria-pressed="true" title="Toggle Christmas music box">
+      <span class="pill-icon" aria-hidden="true">♪</span>
+      <span class="pill-label">Music On</span>
+    </button>
+    <button id="btn-lights" class="control-pill" type="button" title="Cycle tree light theme">
+      <span class="pill-icon" aria-hidden="true">✦</span>
+      <span class="pill-label">Lights</span>
+    </button>
+    <button id="btn-flurry" class="control-pill" type="button" title="Trigger a magical snow flurry">
+      <span class="pill-icon" aria-hidden="true">❄</span>
+      <span class="pill-label">Flurry</span>
+    </button>
+    <button id="btn-personalize" class="control-pill control-pill--accent" type="button" title="Personalize and share this greeting">
+      <span class="pill-icon" aria-hidden="true">✉</span>
+      <span class="pill-label">Personalize</span>
+    </button>
+  </header>
+
+  <!-- Main Stage -->
+  <main class="stage">
+    <!-- Left / Background Animated Christmas Tree -->
+    <section class="tree-showcase" aria-label="Interactive Christmas Tree">
+      <button id="tree-trigger" class="tree-button" type="button" aria-label="Click the Christmas tree to sparkle and change lights">
+        <svg class="christmas-tree" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illuminated Christmas tree with ornaments and star">
+          <defs>
+            <radialGradient id="starGlow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#fff7c2" stop-opacity="1" />
+              <stop offset="45%" stop-color="#ffd166" stop-opacity="0.65" />
+              <stop offset="100%" stop-color="#ffd166" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="treeTier1" x1="160" y1="70" x2="160" y2="170" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1e6b4c" />
+              <stop offset="100%" stop-color="#0f3d2c" />
+            </linearGradient>
+            <linearGradient id="treeTier2" x1="160" y1="135" x2="160" y2="255" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#1a5e43" />
+              <stop offset="100%" stop-color="#0b3123" />
+            </linearGradient>
+            <linearGradient id="treeTier3" x1="160" y1="210" x2="160" y2="345" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#165039" />
+              <stop offset="100%" stop-color="#08241a" />
+            </linearGradient>
+            <linearGradient id="trunkGrad" x1="142" y1="335" x2="178" y2="385" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6b3e26" />
+              <stop offset="100%" stop-color="#3c2012" />
+            </linearGradient>
+            <filter id="softGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="3.5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          <!-- Ground Shadow -->
+          <ellipse cx="160" cy="390" rx="115" ry="18" fill="rgba(4, 10, 24, 0.55)" />
+
+          <!-- Trunk -->
+          <rect x="142" y="335" width="36" height="54" rx="6" fill="url(#trunkGrad)" />
+
+          <!-- Bottom Tier -->
+          <path d="M160 198 L282 342 Q160 362 38 342 Z" fill="url(#treeTier3)" />
+          <!-- Snow Frosting Bottom -->
+          <path d="M56 322 Q86 336 112 325 Q142 339 168 326 Q198 340 228 326 Q252 336 266 322 L282 342 Q160 362 38 342 Z" fill="rgba(225, 242, 255, 0.16)" />
+
+          <!-- Middle Tier -->
+          <path d="M160 130 L254 252 Q160 270 66 252 Z" fill="url(#treeTier2)" />
+          <path d="M84 233 Q114 246 138 236 Q162 248 188 236 Q216 246 238 233 L254 252 Q160 270 66 252 Z" fill="rgba(225, 242, 255, 0.18)" />
+
+          <!-- Top Tier -->
+          <path d="M160 66 L224 166 Q160 182 96 166 Z" fill="url(#treeTier1)" />
+          <path d="M114 148 Q138 159 160 151 Q184 159 208 148 L224 166 Q160 182 96 166 Z" fill="rgba(225, 242, 255, 0.22)" />
+
+          <!-- Golden Garlands -->
+          <path class="garland" d="M112 152 Q160 174 208 145" stroke="#f7d070" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="4 6" opacity="0.8" />
+          <path class="garland" d="M84 232 Q160 264 236 225" stroke="#f7d070" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="4 7" opacity="0.8" />
+          <path class="garland" d="M58 318 Q160 356 262 310" stroke="#f7d070" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 8" opacity="0.8" />
+
+          <!-- Twinkling Tree Lights / Ornaments -->
+          <g class="tree-lights" filter="url(#softGlow)">
+            <circle class="bulb b1" cx="160" cy="112" r="5" />
+            <circle class="bulb b2" cx="136" cy="144" r="5.5" />
+            <circle class="bulb b3" cx="185" cy="146" r="5" />
+            <circle class="bulb b4" cx="158" cy="168" r="4.8" />
+            <circle class="bulb b2" cx="122" cy="196" r="5.5" />
+            <circle class="bulb b1" cx="164" cy="204" r="6" />
+            <circle class="bulb b3" cx="204" cy="196" r="5.5" />
+            <circle class="bulb b4" cx="100" cy="236" r="6" />
+            <circle class="bulb b1" cx="144" cy="242" r="5.2" />
+            <circle class="bulb b2" cx="188" cy="244" r="5.8" />
+            <circle class="bulb b3" cx="224" cy="234" r="5.2" />
+            <circle class="bulb b4" cx="116" cy="284" r="6" />
+            <circle class="bulb b3" cx="162" cy="292" r="6.2" />
+            <circle class="bulb b1" cx="212" cy="282" r="5.8" />
+            <circle class="bulb b2" cx="82" cy="326" r="6.2" />
+            <circle class="bulb b4" cx="134" cy="332" r="5.6" />
+            <circle class="bulb b1" cx="184" cy="334" r="6" />
+            <circle class="bulb b3" cx="238" cy="324" r="6" />
+          </g>
+
+          <!-- Radiant Star Topper -->
+          <g class="tree-star">
+            <circle cx="160" cy="54" r="34" fill="url(#starGlow)" class="star-halo" />
+            <path
+              d="M160 28 L166.5 45.5 L185 46 L170.5 57.2 L175.8 75 L160 64.5 L144.2 75 L149.5 57.2 L135 46 L153.5 45.5 Z"
+              fill="#ffe28a"
+              stroke="#fff6d6"
+              stroke-width="1.5"
+              stroke-linejoin="round"
+            />
+          </g>
+
+          <!-- Gift Boxes under Tree -->
+          <g class="tree-gifts">
+            <!-- Left Red Gift -->
+            <rect x="78" y="352" width="44" height="36" rx="4" fill="#c62828" />
+            <rect x="96" y="352" width="8" height="36" fill="#f7d070" />
+            <rect x="78" y="366" width="44" height="7" fill="#f7d070" />
+            <path d="M100 352 C92 342, 85 347, 94 352 M100 352 C108 342, 115 347, 106 352" stroke="#f7d070" stroke-width="2.5" fill="none" stroke-linecap="round" />
+
+            <!-- Right Gold/Navy Gift -->
+            <rect x="196" y="356" width="48" height="32" rx="4" fill="#1d4e89" />
+            <rect x="216" y="356" width="8" height="32" fill="#ffd166" />
+            <rect x="196" y="368" width="48" height="6" fill="#ffd166" />
+            <path d="M220 356 C212 347, 206 351, 214 356 M220 356 C228 347, 234 351, 226 356" stroke="#ffd166" stroke-width="2.4" fill="none" stroke-linecap="round" />
+
+            <!-- Small Cream Gift -->
+            <rect x="128" y="364" width="32" height="24" rx="3" fill="#f3e9d2" />
+            <rect x="141" y="364" width="6" height="24" fill="#b91c1c" />
+            <rect x="128" y="373" width="32" height="5" fill="#b91c1c" />
+          </g>
+        </svg>
+        <span class="tree-hint">Tap tree to change lights</span>
+      </button>
+    </section>
+
+    <!-- Right / Center Interactive Greeting Card -->
+    <section class="card-container" aria-live="polite">
+      <!-- Sealed Gift Envelope State -->
+      <div id="envelope-wrapper" class="envelope-wrapper">
+        <div class="envelope-card" id="open-card-btn" role="button" tabindex="0" aria-label="Open your Merry Christmas greeting card">
+          <div class="envelope-ribbon-v"></div>
+          <div class="envelope-ribbon-h"></div>
+          <div class="envelope-flap"></div>
+          <div class="wax-seal" aria-hidden="true">
+            <span class="wax-seal-icon">❄</span>
+          </div>
+          <div class="envelope-copy">
+            <p class="envelope-eyebrow">A Special Holiday Wish</p>
+            <h1 class="envelope-recipient" id="envelope-to">For You</h1>
+            <span class="open-cta">
+              <span>Tap to Open</span>
+              <span class="cta-arrow" aria-hidden="true">→</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Opened Greeting Card State -->
+      <article id="greeting-card" class="greeting-card" aria-hidden="true">
+        <div class="card-shimmer" aria-hidden="true"></div>
+        <div class="card-corner tl" aria-hidden="true"></div>
+        <div class="card-corner tr" aria-hidden="true"></div>
+        <div class="card-corner bl" aria-hidden="true"></div>
+        <div class="card-corner br" aria-hidden="true"></div>
+
+        <p class="card-badge">Season’s Greetings &bull; 2026</p>
+        <h1 class="card-title">Merry Christmas</h1>
+        <p class="card-salutation" id="card-to">Dear Friend,</p>
+        <p class="card-message" id="card-message">
+          May your holidays sparkle with warmth, laughter, and cozy moments surrounded by the people who mean the most to you. Wishing you peace, joy, and bright beginnings in the new year!
+        </p>
+
+        <div class="card-divider" aria-hidden="true">
+          <span></span><i>✦</i><span></span>
+        </div>
+
+        <p class="card-signature">
+          <span class="sig-label">With warmth &amp; cheer,</span>
+          <span class="sig-name" id="card-from">Someone Special</span>
+        </p>
+
+        <div class="card-actions">
+          <button id="btn-sparkle" class="btn-primary" type="button">
+            ✨ Send Holiday Magic
+          </button>
+          <button id="btn-replay" class="btn-ghost" type="button">
+            ↺ Replay
+          </button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Snowy Winter Landscape Silhouette -->
+  <div class="landscape" aria-hidden="true">
+    <svg class="hills-svg" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Distant Hill -->
+      <path d="M0 155 Q240 90 520 145 T1080 120 T1440 150 L1440 220 L0 220 Z" fill="#10213d" />
+      <!-- Mid Snow Hill -->
+      <path d="M0 175 Q360 120 720 170 T1440 145 L1440 220 L0 220 Z" fill="#172d4f" />
+      <!-- Cozy Distant Cottages -->
+      <g class="cottages" opacity="0.9">
+        <rect x="190" y="132" width="32" height="24" fill="#0d1b33" />
+        <polygon points="186,132 206,116 226,132" fill="#0d1b33" />
+        <rect x="198" y="140" width="6" height="7" fill="#ffd166" class="window-glow" />
+        <rect x="209" y="140" width="6" height="7" fill="#ffd166" class="window-glow" />
+
+        <rect x="1190" y="122" width="38" height="28" fill="#0d1b33" />
+        <polygon points="1185,122 1209,103 1233,122" fill="#0d1b33" />
+        <rect x="1199" y="131" width="7" height="8" fill="#ffd166" class="window-glow" />
+        <rect x="1212" y="131" width="7" height="8" fill="#ffd166" class="window-glow" />
+      </g>
+      <!-- Foreground Snow Drift -->
+      <path d="M0 185 Q280 155 640 192 T1440 176 L1440 220 L0 220 Z" fill="#dbeafe" fill-opacity="0.14" />
+    </svg>
+  </div>
+
+  <!-- Tip Footer -->
+  <footer class="hint-footer">
+    <span>Tip: Click anywhere in the night sky for holiday sparkles ✨</span>
+  </footer>
+
+  <!-- Personalize & Share Modal -->
+  <div id="modal-backdrop" class="modal-backdrop" aria-hidden="true">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <h2 id="modal-title">Personalize Your Christmas Wish</h2>
+        <button id="modal-close" class="modal-close" type="button" aria-label="Close modal">✕</button>
+      </div>
+
+      <form id="personalize-form" class="modal-form">
+        <label class="field">
+          <span>Recipient's Name</span>
+          <input id="input-to" type="text" maxlength="40" placeholder="e.g. Sarah, Mom &amp; Dad, Team" />
+        </label>
+
+        <label class="field">
+          <span>Your Name</span>
+          <input id="input-from" type="text" maxlength="40" placeholder="e.g. Alex" />
+        </label>
+
+        <div class="field">
+          <span>Quick Wish Presets</span>
+          <div class="preset-chips" id="preset-chips">
+            <button type="button" class="chip" data-preset="warm">Warm &amp; Classic</button>
+            <button type="button" class="chip" data-preset="fun">Joyful &amp; Fun</button>
+            <button type="button" class="chip" data-preset="short">Short &amp; Sweet</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span>Your Message</span>
+          <textarea id="input-msg" rows="4" maxlength="260" placeholder="Write a heartfelt Christmas wish..."></textarea>
+        </label>
+
+        <div class="share-box">
+          <label class="field">
+            <span>Shareable Link</span>
+            <div class="share-row">
+              <input id="share-url" type="text" readonly />
+              <button id="btn-copy-link" class="btn-copy" type="button">Copy</button>
+            </div>
+          </label>
+        </div>
+
+        <div class="modal-actions">
+          <button type="submit" class="btn-primary">Preview Card</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
