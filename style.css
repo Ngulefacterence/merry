@@ -839,6 +839,13 @@ body[data-lights="aurora"] .bulb.b4 { fill: #f0abfc; }
   background: rgba(247, 208, 112, 0.22);
 }
 
+.chip.is-active {
+  border-color: var(--gold-bright);
+  background: rgba(247, 208, 112, 0.28);
+  color: #fffdf5;
+  box-shadow: 0 0 12px rgba(247, 208, 112, 0.22);
+}
+
 .share-row {
   display: flex;
   gap: 8px;

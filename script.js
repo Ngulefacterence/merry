@@ -7,6 +7,16 @@
   const PRESETS = {
     warm:
       "May your holidays sparkle with warmth, laughter, and cozy moments surrounded by the people who mean the most to you. Wishing you peace, joy, and bright beginnings in the new year!",
+    family:
+      "There is no greater gift than having you in my life. Wishing you a cozy, love-filled Christmas packed with laughter, warm memories, and everything that makes your heart happy.",
+    friends:
+      "So grateful for your friendship this year and always! Wishing you a Merry Christmas filled with good food, big laughs, and unforgettable holiday moments.",
+    romantic:
+      "You make every season feel magical, especially this one. Merry Christmas, my love—here’s to cozy nights, sparkling lights, and many more holidays together.",
+    work:
+      "Wishing you a wonderful Christmas and a restful holiday break! Thank you for a great year of collaboration—may the new year bring you continued success and happiness.",
+    faith:
+      "May the peace, hope, and wonder of Christmas fill your home and heart today. Wishing you abundant blessings, grace, and joy throughout the coming year.",
     fun:
       "Wishing you a Christmas filled with endless hot cocoa, twinkling lights, great company, and gifts that actually fit! Have the merriest, brightest holiday season ever!",
     short:
@@ -588,6 +598,9 @@
       if (PRESETS[key]) {
         els.inputMsg.value = PRESETS[key];
         els.shareUrl.value = buildShareUrl();
+        els.presetChips.querySelectorAll(".chip").forEach((btn) => {
+          btn.classList.toggle("is-active", btn === chip);
+        });
       }
     });
 
