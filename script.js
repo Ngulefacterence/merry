@@ -54,8 +54,58 @@
     presetChips: document.getElementById("preset-chips")
   };
 
+  const WISH_SALT = "merry-xmas-2026-snow-magic";
+
+  function xorBytes(bytes, keyStr) {
+    const keyBytes = new TextEncoder().encode(keyStr);
+    const out = new Uint8Array(bytes.length);
+    for (let i = 0; i < bytes.length; i++) {
+      out[i] = bytes[i] ^ keyBytes[i % keyBytes.length];
+    }
+    return out;
+  }
+
+  function encodeWishPayload(payload) {
+    const json = JSON.stringify(payload);
+    const bytes = xorBytes(new TextEncoder().encode(json), WISH_SALT);
+    let binary = "";
+    for (let i = 0; i < bytes.length; i++) {
+      binary += String.fromCharCode(bytes[i]);
+    }
+    return btoa(binary).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function decodeWishPayload(token) {
+    try {
+      let base64 = token.replace(/-/g, "+").replace(/_/g, "/");
+      while (base64.length % 4) base64 += "=";
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+      }
+      const json = new TextDecoder().decode(xorBytes(bytes, WISH_SALT));
+      const data = JSON.parse(json);
+      return data && typeof data === "object" ? data : null;
+    } catch {
+      return null;
+    }
+  }
+
   function readParams() {
     const params = new URLSearchParams(window.location.search);
+    const encoded = (params.get("w") || "").trim();
+    if (encoded) {
+      const data = decodeWishPayload(encoded);
+      if (data) {
+        if (typeof data.t === "string" && data.t.trim()) state.to = data.t.trim().slice(0, 40);
+        if (typeof data.f === "string" && data.f.trim()) state.from = data.f.trim().slice(0, 40);
+        if (typeof data.m === "string" && data.m.trim()) state.msg = data.m.trim().slice(0, 260);
+        return;
+      }
+    }
+
+    // Fallback for plain query links if shared manually
     const to = (params.get("to") || "").trim();
     const from = (params.get("from") || "").trim();
     const msg = (params.get("msg") || "").trim();
@@ -75,12 +125,16 @@
   function buildShareUrl() {
     const url = new URL(window.location.href);
     url.search = "";
+    const payload = {};
     const to = els.inputTo.value.trim();
     const from = els.inputFrom.value.trim();
     const msg = els.inputMsg.value.trim();
-    if (to) url.searchParams.set("to", to);
-    if (from) url.searchParams.set("from", from);
-    if (msg && msg !== PRESETS.warm) url.searchParams.set("msg", msg);
+    if (to) payload.t = to;
+    if (from) payload.f = from;
+    if (msg && msg !== PRESETS.warm) payload.m = msg;
+    if (Object.keys(payload).length > 0) {
+      url.searchParams.set("w", encodeWishPayload(payload));
+    }
     return url.toString();
   }
 
